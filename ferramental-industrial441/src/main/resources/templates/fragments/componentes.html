@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <div th:fragment="cardFerramenta(f)"
+         class="tc ai"
+         th:classappend="${f.percentualDesgaste > 80} ? 'sdg' : (${f.percentualDesgaste > 50} ? 'swn' : 'sok')">
+
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+                <div class="tn" th:text="${f.nome}">Ferramenta</div>
+                <div class="tid" th:text="'ID #' + ${f.id}">ID #1</div>
+            </div>
+            <span class="sb"
+                  th:classappend="${f.percentualDesgaste > 80} ? 'dg' : (${f.percentualDesgaste > 50} ? 'wn' : 'ok')"
+                  th:text="${f.percentualDesgaste > 80} ? 'Crítico' : (${f.percentualDesgaste > 50} ? 'Atenção' : 'Normal')">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <div class="ir">
+                <span class="il"><i class="bi bi-clock me-1"></i>Horas de Uso</span>
+                <span class="iv" th:text="${#numbers.formatDecimal(f.horasUso, 1, 1)} + 'h'">0h</span>
+            </div>
+            <div class="ir">
+                <span class="il"><i class="bi bi-heart-pulse me-1"></i>Vida Útil Máx.</span>
+                <span class="iv" th:text="${#numbers.formatDecimal(f.vidaUtilMaxima, 1, 1)} + 'h'">0h</span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="pl">
+                <span class="plt">Desgaste</span>
+                <span th:classappend="${f.percentualDesgaste > 80} ? 'pdg' : (${f.percentualDesgaste > 50} ? 'pwn' : 'pok')"
+                      th:text="${#numbers.formatDecimal(f.percentualDesgaste, 1, 1)} + '%'">0%</span>
+            </div>
+            <div class="progress pc">
+                <div class="progress-bar"
+                     role="progressbar"
+                     th:style="'width: ' + ${f.percentualDesgaste} + '%'"
+                     th:classappend="${f.percentualDesgaste > 80} ? 'bg-danger' : (${f.percentualDesgaste > 50} ? 'bg-warning' : 'bg-success')"
+                     th:attr="aria-valuenow=${f.percentualDesgaste}"
+                     aria-valuemin="0" aria-valuemax="100">
+                </div>
+            </div>
+        </div>
+
+        <div class="ca">
+            <a th:href="@{/ferramentas/editar/{id}(id=${f.id})}" class="ba bae">
+                <i class="bi bi-pencil"></i> Editar
+            </a>
+            <a th:href="@{/ferramentas/excluir/{id}(id=${f.id})}" class="ba bad"
+               onclick="return confirm('Descartar esta ferramenta?');">
+                <i class="bi bi-trash3"></i> Descartar
+            </a>
+        </div>
+    </div>
+</body>
+</html>

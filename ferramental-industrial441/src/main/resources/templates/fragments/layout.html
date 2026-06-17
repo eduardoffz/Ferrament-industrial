@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body th:fragment="base(conteudo)">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Ferramental Industrial - SENAI</title>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap-icons.min.css}" rel="stylesheet"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        *{font-family:'Inter','Segoe UI',system-ui,sans-serif}
+        :root{--bg:#0b0f19;--bg-card:#1a2236;--accent:#3b82f6;--glow:rgba(59,130,246,.25);--danger:#ef4444;--warning:#f59e0b;--success:#10b981;--t1:#f1f5f9;--t2:#94a3b8;--t3:#64748b;--brd:rgba(255,255,255,.06);--red:#dc2626}
+        body{background:var(--bg);color:var(--t1);min-height:100vh}
+        .nav-bar{background:rgba(11,15,25,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--brd);padding:.75rem 0}
+        .nav-bar .navbar-brand{font-weight:800;font-size:1.1rem;color:var(--t1)!important;display:flex;align-items:center;gap:.6rem}
+        .brand-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--red),#991b1b);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff}
+        .nav-bar .nav-link{color:var(--t2)!important;font-weight:500;font-size:.85rem;padding:.45rem .9rem!important;border-radius:8px;transition:all .2s}
+        .nav-bar .nav-link:hover,.nav-bar .nav-link.active{color:var(--t1)!important;background:rgba(255,255,255,.06)}
+        .pw{max-width:1200px;margin:0 auto;padding:2rem 1.5rem 4rem}
+        .pt{font-size:1.7rem;font-weight:800;letter-spacing:-.5px}
+        .ps{color:var(--t3);font-size:.88rem}
+        .btn-main{background:var(--accent);border:none;color:#fff;font-weight:600;font-size:.85rem;padding:.6rem 1.4rem;border-radius:10px;transition:all .25s;box-shadow:0 2px 12px var(--glow)}
+        .btn-main:hover{background:#2563eb;transform:translateY(-1px);box-shadow:0 6px 20px var(--glow);color:#fff}
+        .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem;margin-bottom:1.8rem}
+        .sc{background:var(--bg-card);border:1px solid var(--brd);border-radius:13px;padding:1.15rem;display:flex;align-items:center;gap:.9rem}
+        .si{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+        .si.b{background:rgba(59,130,246,.15);color:var(--accent)}
+        .si.g{background:rgba(16,185,129,.15);color:var(--success)}
+        .si.y{background:rgba(245,158,11,.15);color:var(--warning)}
+        .si.r{background:rgba(239,68,68,.15);color:var(--danger)}
+        .sv{font-size:1.4rem;font-weight:800;line-height:1.2}
+        .sl{font-size:.75rem;color:var(--t3);font-weight:500}
+        .fp{background:var(--bg-card);border:1px solid var(--brd);border-radius:14px;padding:1.5rem;margin-bottom:1.8rem}
+        .ft{font-size:.95rem;font-weight:700;margin-bottom:1.1rem;display:flex;align-items:center;gap:.5rem}
+        .ft i{color:var(--accent)}
+        .fl{font-size:.78rem;font-weight:600;color:var(--t2);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.4px}
+        .fc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--t1);border-radius:9px;padding:.65rem .9rem;font-size:.88rem;transition:all .2s}
+        .fc:focus{background:rgba(255,255,255,.07);border-color:var(--accent);color:var(--t1);box-shadow:0 0 0 3px var(--glow)}
+        .fc::placeholder{color:var(--t3);font-size:.82rem}
+        .tc{background:var(--bg-card);border:1px solid var(--brd);border-radius:14px;padding:1.4rem;height:100%;display:flex;flex-direction:column;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+        .tc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0}
+        .tc.sok::before{background:var(--success)}
+        .tc.swn::before{background:var(--warning)}
+        .tc.sdg::before{background:var(--danger)}
+        .tc:hover{border-color:rgba(255,255,255,.12);transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.3)}
+        .tn{font-size:1.02rem;font-weight:700;margin-bottom:0}
+        .tid{font-size:.7rem;color:var(--t3);font-weight:500}
+        .sb{font-size:.65rem;font-weight:700;padding:.25em .6em;border-radius:5px;letter-spacing:.4px;text-transform:uppercase}
+        .sb.ok{background:rgba(16,185,129,.15);color:var(--success)}
+        .sb.wn{background:rgba(245,158,11,.15);color:var(--warning)}
+        .sb.dg{background:rgba(239,68,68,.15);color:var(--danger)}
+        .ir{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--brd)}
+        .ir:last-child{border-bottom:none}
+        .il{font-size:.78rem;color:var(--t3);font-weight:500}
+        .iv{font-size:.82rem;font-weight:600}
+        .pc{height:8px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden}
+        .pc .progress-bar{border-radius:8px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+        .pl{display:flex;justify-content:space-between;margin-bottom:.35rem}
+        .pl span{font-size:.76rem;font-weight:600}
+        .plt{color:var(--t3)}
+        .pok{color:var(--success)!important}
+        .pwn{color:var(--warning)!important}
+        .pdg{color:var(--danger)!important}
+        .ca{display:flex;gap:.45rem;margin-top:auto;padding-top:.9rem}
+        .ba{flex:1;font-size:.78rem;font-weight:600;padding:.5rem;border-radius:7px;text-decoration:none;text-align:center;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.3rem}
+        .bae{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);color:var(--accent)}
+        .bae:hover{background:rgba(59,130,246,.2);color:var(--accent);transform:translateY(-1px)}
+        .bad{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:var(--danger)}
+        .bad:hover{background:rgba(239,68,68,.2);color:var(--danger);transform:translateY(-1px)}
+        .es{text-align:center;padding:4.5rem 2rem}
+        .ei{width:72px;height:72px;border-radius:18px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;margin:0 auto 1.3rem;font-size:1.8rem;color:var(--t3)}
+        .es h4{font-weight:700;color:var(--t2);margin-bottom:.4rem}
+        .es p{color:var(--t3);font-size:.88rem}
+        @keyframes su{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+        .ai{animation:su .4s ease-out forwards}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg nav-bar sticky-top">
+        <div class="container" style="max-width:1200px;">
+            <a class="navbar-brand" href="/ferramentas">
+                <span class="brand-icon"><i class="bi bi-gear-fill"></i></span>
+                SENAI | Ferramental Industrial
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                <i class="bi bi-list text-white fs-4"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/ferramentas"><i class="bi bi-grid-1x2-fill me-1"></i>Painel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/h2-console" target="_blank"><i class="bi bi-database me-1"></i>Banco de Dados</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pw" th:insert="${conteudo}"></div>
+
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
+</body>
+</html>
